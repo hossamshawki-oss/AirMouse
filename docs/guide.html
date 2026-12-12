@@ -1,0 +1,232 @@
+﻿<title>Air Mouse Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a single column "manual" — setup strip, then a grid of gesture cards drawn in the app's own skeleton style, then reference tables. */
+:root {
+  --bg: #f3f5f4;
+  --surface: #ffffff;
+  --ink: #18201c;
+  --muted: #5b6862;
+  --line: #d9e0dc;
+  --bone: #23a455;          /* the preview's green skeleton */
+  --joint: #d83a34;         /* the preview's red joints */
+  --touch: #f08a00;         /* orange ring = touching */
+  --aim: #0aa5b8;           /* cyan ring = aim locked */
+  --ghost: #b8c4be;
+  --chip: #e8eeeb;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101513; --surface: #171e1b; --ink: #e6eeea; --muted: #97a69f; --line: #2a3430;
+    --bone: #3ccf72; --joint: #ff5a52; --touch: #ffa53a; --aim: #3fd3e6; --ghost: #3c4a44; --chip: #222b27;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101513; --surface: #171e1b; --ink: #e6eeea; --muted: #97a69f; --line: #2a3430;
+  --bone: #3ccf72; --joint: #ff5a52; --touch: #ffa53a; --aim: #3fd3e6; --ghost: #3c4a44; --chip: #222b27;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 56px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; }
+h2 { font-size: 22px; margin-bottom: 14px; }
+h3 { font-size: 17px; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 62ch; margin-top: 10px; font-size: 16px; }
+kbd, code {
+  font-family: var(--mono); font-size: 12.5px; background: var(--chip); border: 1px solid var(--line);
+  border-radius: 5px; padding: 1px 6px; white-space: nowrap;
+}
+.label { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+
+/* setup strip: real sequence, so it is numbered */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; counter-reset: s; }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.steps li::before { counter-increment: s; content: "Step " counter(s); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--bone); font-weight: 700; }
+.steps p { color: var(--muted); font-size: 14px; }
+
+/* gesture cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card svg { width: 100%; height: auto; aspect-ratio: 220 / 170; display: block; }
+.card .does { font-family: var(--display); font-weight: 700; font-size: 18px; }
+.card .how { color: var(--muted); font-size: 14px; }
+.card .tag { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--muted); }
+
+/* tables */
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.tbl { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.tbl td { padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+.tbl tr:first-child td { border-top: 0; }
+.tbl td:first-child { width: 42%; }
+.legend-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 3px solid; vertical-align: -2px; margin-right: 6px; }
+
+.fixes { display: grid; gap: 10px; }
+.fix { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: grid; grid-template-columns: minmax(150px, 34%) 1fr; gap: 14px; }
+.fix b { font-weight: 600; }
+.fix span { color: var(--muted); font-size: 14px; }
+@media (max-width: 560px) { .fix { grid-template-columns: 1fr; gap: 4px; } }
+.foot { color: var(--muted); font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) {
+  .pulse { animation: pulse 1.6s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes pulse { 50% { opacity: .35; } }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="label">Webcam hand control for Windows</span>
+    <h1 style="margin-top:6px">Air Mouse</h1>
+    <p class="lede">Use your hand in front of the webcam like a finger on a touchscreen. Your open hand moves the pointer; pinching your thumb and index finger touches the screen.</p>
+  </header>
+
+  <section>
+    <h2>Get started</h2>
+    <ol class="steps">
+      <li><h3>Start it</h3><p>In the project folder run <code>python air_mouse.py</code>. A small preview window opens on top of your screen.</p></li>
+      <li><h3>Free the camera</h3><p>Close other apps that use the webcam (Chrome tabs, Teams, Zoom). If the preview is black, that is the reason.</p></li>
+      <li><h3>Position your hand</h3><p>Sit about 40–60 cm from the camera, palm facing it, in good light. Keep your hand inside the grey frame in the preview.</p></li>
+      <li><h3>Check the skeleton</h3><p>Green lines and red dots appear on your hand. The top bar reads <b>hover</b> when it is ready.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Gestures</h2>
+    <div class="grid" id="gestures"></div>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Keys</h2>
+      <table class="tbl">
+        <tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Q</kbd></td><td>Quit, from any app</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd></td><td>Pause or resume, from any app</td></tr>
+        <tr><td><kbd>Q</kbd> or <kbd>Esc</kbd></td><td>Quit (preview window focused)</td></tr>
+        <tr><td><kbd>P</kbd></td><td>Pause or resume (preview window focused)</td></tr>
+        <tr><td><kbd>M</kbd></td><td>Switch between touch mode and mouse mode</td></tr>
+        <tr><td><code>python air_mouse.py --mouse</code></td><td>Start in mouse mode</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Reading the preview</h2>
+      <table class="tbl">
+        <tr><td><span class="legend-dot" style="border-color:var(--ghost)"></span>White rings</td><td>Thumb and index tips, hovering</td></tr>
+        <tr><td><span class="legend-dot" style="border-color:var(--aim)"></span>Cyan rings</td><td>Aim locked: the pointer holds still while you pinch or tap</td></tr>
+        <tr><td><span class="legend-dot" style="border-color:var(--touch)"></span>Orange rings</td><td>Touching the screen</td></tr>
+        <tr><td>Bar under the wrist</td><td>Pinch strength; full and orange means touching</td></tr>
+        <tr><td><b>*</b> next to a hand</td><td>This hand drives the pointer</td></tr>
+        <tr><td>Bottom line</td><td>Frame rate and delay in ms</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>If something is off</h2>
+    <div class="fixes">
+      <div class="fix"><b>Preview is black</b><span>Another app holds the camera. Close it and restart Air Mouse.</span></div>
+      <div class="fix"><b>Top bar says “show your hand”</b><span>Move closer, add light, and keep the whole hand, wrist included, inside the grey frame.</span></div>
+      <div class="fix"><b>Pointer drifts or shakes</b><span>Rest your elbow on the desk. Move slowly for fine aiming; slow movement is scaled down for precision.</span></div>
+      <div class="fix"><b>Pointer hits the edge before your hand does</b><span>Make a fist, move your hand back to the middle, open it again. The pointer stays where it was.</span></div>
+      <div class="fix"><b>Nothing happens in some windows</b><span>Windows blocks touch input to apps running as administrator. Use mouse mode (<kbd>M</kbd>) there.</span></div>
+      <div class="fix"><b>Windows panels slide in</b><span>Touching right at a screen edge triggers Windows edge swipes. Start your swipes a little inside the edge.</span></div>
+    </div>
+  </section>
+
+  <p class="foot">Hand tracking runs on your own computer with Google's MediaPipe hand model. No video leaves your PC.</p>
+</div>
+
+<script>
+// ---- tiny hand model drawn in the app's skeleton style (front view, palm to camera) ----
+const LINKS = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],
+  [9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+const FING = [ // MCP offset from wrist, direction (deg), segment lengths
+  { b:[-27,-74], a:-101, L:[27,18,15] }, { b:[-8,-80], a:-92, L:[31,20,16] },
+  { b:[11,-76], a:-83, L:[28,18,15] },  { b:[27,-66], a:-74, L:[21,15,13] } ];
+// pose: f = [[mcp,pip,dip] bend deg] x4 ; t = thumb bend [cmc-spread, mcp, ip]; pinch: snap thumb to index
+function hand(pose, ox, oy, s = 1, mirror = false) {
+  const P = Array(21); const m = mirror ? -1 : 1;
+  const pt = (x, y) => [ox + m * x * s, oy + y * s];
+  P[0] = pt(0, 0);
+  FING.forEach((F, i) => {
+    let [x, y] = F.b, cum = 0; const r = F.a * Math.PI / 180; const k = 5 + i * 4;
+    P[k] = pt(x, y);
+    F.L.forEach((len, j) => {
+      cum += pose.f[i][j];
+      const c = Math.cos(cum * Math.PI / 180);
+      x += Math.cos(r) * len * c; y += Math.sin(r) * len * c;
+      P[k + 1 + j] = pt(x, y);
+    });
+  });
+  // thumb
+  let x = -24, y = -14; P[1] = pt(x, y);
+  let ang = (-150 + pose.t[0]) * Math.PI / 180; const TL = [22, 19, 16];
+  TL.forEach((len, j) => {
+    if (j) ang += pose.t[j] * Math.PI / 180;
+    x += Math.cos(ang) * len; y += Math.sin(ang) * len; P[2 + j] = pt(x, y);
+  });
+  if (pose.pinch) { // thumb tip meets index tip
+    const tip = P[8], mcp = P[2];
+    P[4] = [tip[0] - m * 2 * s, tip[1] + 3 * s];
+    P[3] = [(mcp[0] + P[4][0]) / 2 - m * 6 * s, (mcp[1] + P[4][1]) / 2 + 4 * s];
+  }
+  return P;
+}
+const OPEN  = { f:[[0,5,5],[0,5,5],[0,5,5],[0,5,5]], t:[0,12,10] };
+const PINCH = { f:[[38,30,10],[5,8,5],[5,8,5],[8,8,5]], t:[25,20,15], pinch:true };
+const TAP   = { f:[[55,35,10],[0,5,5],[0,5,5],[0,5,5]], t:[0,12,10] };
+const FIST  = { f:[[80,95,40],[80,95,40],[80,95,40],[80,95,40]], t:[45,45,40] };
+
+function skel(P, ring, ghost) {
+  let s = '';
+  const col = ghost ? 'var(--ghost)' : 'var(--bone)';
+  LINKS.forEach(([a, b]) => s += `<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="${col}" stroke-width="${ghost ? 3 : 4}" stroke-linecap="round"/>`);
+  if (!ghost) {
+    P.forEach(p => s += `<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="var(--joint)"/>`);
+    [4, 8].forEach(i => s += `<circle cx="${P[i][0]}" cy="${P[i][1]}" r="7.5" fill="none" stroke="${ring}" stroke-width="2.4"/>`);
+  }
+  return s;
+}
+const arrowHead = `<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>`;
+const arrow = (x1, y1, x2, y2, both) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--muted)" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#ah)" ${both ? 'marker-start="url(#ah)"' : ''}/>`;
+const cursor = (x, y) => `<path d="M${x},${y} l0,20 l5,-5 l4,9 l3,-1.5 l-4,-9 l7,0 z" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.2"/>`;
+const text = (x, y, t, c = 'var(--muted)', size = 13) => `<text x="${x}" y="${y}" fill="${c}" font-family="JetBrains Mono, Consolas, monospace" font-size="${size}" font-weight="600">${t}</text>`;
+const svg = inner => `<svg viewBox="0 0 220 170" role="img"><defs>${arrowHead}</defs>${inner}</svg>`;
+const touchDot = (x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="var(--touch)" opacity=".25" class="pulse"/><circle cx="${x}" cy="${y}" r="4" fill="var(--touch)"/>`;
+
+const W = 'var(--ghost)';
+const cards = [
+  { does: 'Move the pointer', how: 'Open hand, palm to the camera. The pointer follows your palm, not your fingertips, so pinching and tapping don’t move it.', tag: 'Hover',
+    art: () => svg(skel(hand(OPEN, 92, 150), 'var(--muted)') + arrow(140, 70, 190, 40) + cursor(192, 22)) },
+  { does: 'Tap / click', how: 'Pinch thumb and index together and open again quickly. Windows reads it as a finger tap.', tag: 'Quick pinch',
+    art: () => { const P = hand(PINCH, 100, 150); return svg(skel(P, 'var(--touch)') + touchDot(P[8][0], P[8][1] - 18) + text(150, 40, 'tap')); } },
+  { does: 'Swipe, drag, scroll', how: 'Pinch, keep pinching, and move. Pages scroll and items drag like on a phone. Open your hand to let go.', tag: 'Pinch + move',
+    art: () => { const P = hand(PINCH, 80, 150); return svg(skel(P, 'var(--touch)') + arrow(118, 50, 200, 50) + arrow(118, 80, 200, 80)); } },
+  { does: 'Right click', how: 'Pinch and hold still until the Windows ring finishes (about a second). The right-click menu opens.', tag: 'Pinch + hold',
+    art: () => { const P = hand(PINCH, 95, 150), x = P[8][0], y = P[8][1];
+      return svg(skel(P, 'var(--touch)') + `<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="var(--line)" stroke-width="4"/><path d="M${x},${y - 20} A20,20 0 1,1 ${x - 19},${y + 6}" fill="none" stroke="var(--touch)" stroke-width="4" stroke-linecap="round"/>` + text(150, 36, 'hold')); } },
+  { does: 'Zoom and rotate', how: 'Pinch with both hands, then move them apart or together. Works in Photos, Maps, Edge and other touch apps.', tag: 'Two hands',
+    art: () => svg(skel(hand(PINCH, 62, 155, .78), 'var(--touch)') + skel(hand(PINCH, 158, 155, .78, true), 'var(--touch)') + arrow(92, 30, 128, 30, true)) },
+  { does: 'Left click (alternative)', how: 'Tap your index finger down and up twice, quickly. One tap does nothing, so stray twitches don’t click.', tag: 'Double-tap index',
+    art: () => svg(skel(hand(OPEN, 95, 150), W, true) + skel(hand(TAP, 95, 150), 'var(--aim)') + text(150, 48, '×2', 'var(--aim)', 20)) },
+  { does: 'Freeze the pointer', how: 'Make a fist. The pointer stays put while you move your hand back to the middle, like lifting a mouse off the desk.', tag: 'Fist',
+    art: () => svg(skel(hand(FIST, 105, 150), 'var(--muted)') + text(150, 40, 'clutch')) },
+  { does: 'Pause', how: 'Press Ctrl + Alt + P from any app. Press it again to resume. Ctrl + Alt + Q quits.', tag: 'Keyboard',
+    art: () => svg(`<g font-family="JetBrains Mono, Consolas, monospace" font-size="14" font-weight="600">${
+      [['Ctrl', 18], ['Alt', 88], ['P', 150]].map(([k, x]) => `<rect x="${x}" y="62" width="${k.length > 1 ? 56 : 46}" height="44" rx="8" fill="var(--chip)" stroke="var(--line)" stroke-width="2"/><text x="${x + (k.length > 1 ? 28 : 23)}" y="90" text-anchor="middle" fill="var(--ink)">${k}</text>`).join('')
+    }</g>`) },
+];
+document.getElementById('gestures').innerHTML = cards.map(c => `
+  <article class="card">${c.art()}<span class="tag">${c.tag}</span><div class="does">${c.does}</div><p class="how">${c.how}</p></article>`).join('');
+</script>
