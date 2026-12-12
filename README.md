@@ -33,16 +33,16 @@ The drawings use the same colors as the preview window: <b>green</b> skeleton, <
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="assets/gestures/hover.svg" width="200" alt="Open hand moving, pointer follows"><br><b>Move the pointer</b><br><sub>Open hand, palm to the camera. The pointer follows your palm, so pinching doesn't move it.</sub></td>
-    <td align="center" width="25%"><img src="assets/gestures/tap.svg" width="200" alt="Quick pinch of thumb and index"><br><b>Tap / click</b><br><sub>Pinch thumb and index together and open again quickly.</sub></td>
-    <td align="center" width="25%"><img src="assets/gestures/drag.svg" width="200" alt="Pinch and move sideways"><br><b>Swipe, drag, scroll</b><br><sub>Pinch, keep pinching, and move. Open your hand to let go.</sub></td>
-    <td align="center" width="25%"><img src="assets/gestures/right-click.svg" width="200" alt="Pinch and hold with a progress ring"><br><b>Right click</b><br><sub>Pinch and hold still for about a second until the Windows ring completes.</sub></td>
+    <td align="center" valign="top" width="25%"><img src="assets/gestures/hover.svg" width="200" alt="Open hand moving, pointer follows"><br><b>Move the pointer</b><br><sub>Open hand, palm to the camera. The pointer follows your palm, so pinching doesn't move it.</sub></td>
+    <td align="center" valign="top" width="25%"><img src="assets/gestures/tap.svg" width="200" alt="Quick pinch of thumb and index"><br><b>Tap / click</b><br><sub>Pinch thumb and index together and open again quickly.</sub></td>
+    <td align="center" valign="top" width="25%"><img src="assets/gestures/drag.svg" width="200" alt="Pinch and move sideways"><br><b>Swipe, drag, scroll</b><br><sub>Pinch, keep pinching, and move. Open your hand to let go.</sub></td>
+    <td align="center" valign="top" width="25%"><img src="assets/gestures/right-click.svg" width="200" alt="Pinch and hold with a progress ring"><br><b>Right click</b><br><sub>Pinch and hold still for about a second until the Windows ring completes.</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="assets/gestures/zoom.svg" width="200" alt="Both hands pinching, moving apart"><br><b>Zoom and rotate</b><br><sub>Pinch with both hands, then move them apart, together, or around.</sub></td>
-    <td align="center"><img src="assets/gestures/double-tap.svg" width="200" alt="Index finger tapping down twice"><br><b>Left click (alternative)</b><br><sub>Tap your index finger down twice, quickly. A single tap does nothing.</sub></td>
-    <td align="center"><img src="assets/gestures/fist.svg" width="200" alt="Closed fist"><br><b>Freeze the pointer</b><br><sub>Make a fist to re-center your hand, like lifting a mouse off the desk.</sub></td>
-    <td align="center"><img src="assets/gestures/pause.svg" width="200" alt="Ctrl Alt P keys"><br><b>Pause</b><br><sub><code>Ctrl+Alt+P</code> from any app. <code>Ctrl+Alt+Q</code> quits.</sub></td>
+    <td align="center" valign="top"><img src="assets/gestures/zoom.svg" width="200" alt="Both hands pinching, moving apart"><br><b>Zoom and rotate</b><br><sub>Pinch with both hands, then move them apart, together, or around.</sub></td>
+    <td align="center" valign="top"><img src="assets/gestures/double-tap.svg" width="200" alt="Index finger tapping down twice"><br><b>Left click (alternative)</b><br><sub>Tap your index finger down twice, quickly. A single tap does nothing.</sub></td>
+    <td align="center" valign="top"><img src="assets/gestures/fist.svg" width="200" alt="Closed fist"><br><b>Freeze the pointer</b><br><sub>Make a fist to re-center your hand, like lifting a mouse off the desk.</sub></td>
+    <td align="center" valign="top"><img src="assets/gestures/pause.svg" width="200" alt="Ctrl Alt P keys"><br><b>Pause</b><br><sub><code>Ctrl+Alt+P</code> from any app. <code>Ctrl+Alt+Q</code> quits.</sub></td>
   </tr>
 </table>
 
