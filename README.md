@@ -74,6 +74,27 @@ On first run it downloads the MediaPipe hand model (about 8 MB) next to the scri
 Sit 40–60 cm from the camera with your palm facing it and keep your whole hand inside the grey frame in the preview.
 There's a full illustrated guide in [`docs/guide.html`](docs/guide.html).
 
+### Gestures
+| Gesture | Action |
+|---|---|
+| Open hand, move | Move the pointer (it follows your palm) |
+| Quick pinch (thumb + index) | Tap / click |
+| Pinch and move | Swipe, drag or scroll |
+| Pinch and hold still (~1 s) | Right click |
+| Both hands pinching | Zoom and rotate |
+| Double-tap index finger | Left click (alternative) |
+| Fist | Freeze the pointer to re-center your hand |
+
+**Pen mode**
+
+| Gesture | Action |
+|---|---|
+| Open hand | Pen hovering (brush outline) |
+| Thumb + index pinch | Draw (tighter pinch = more pressure) |
+| Thumb + middle pinch | Eraser |
+| Other hand pinch | Touch, to pan |
+| Double-tap index | Click |
+
 ### Keys
 | Key | Action |
 |---|---|
